@@ -1,0 +1,636 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    user-select: none;
+}
+
+/* Menu Bar */
+.menu-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #1d1d1f;
+    z-index: 10000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.menu-left, .menu-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-item {
+    cursor: pointer;
+    padding: 0 8px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+.menu-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.apple-logo {
+    font-size: 16px;
+    padding: 0 4px;
+}
+
+.menu-name {
+    font-weight: 600;
+}
+
+.menu-time {
+    font-size: 12px;
+}
+
+/* Desktop */
+.desktop {
+    position: fixed;
+    top: 24px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 80px);
+    grid-auto-rows: 90px;
+    gap: 10px;
+    align-content: start;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+
+.desktop-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.desktop-icon.selected {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.icon-image {
+    font-size: 48px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.icon-label {
+    font-size: 11px;
+    color: white;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Windows */
+#windows-container {
+    position: fixed;
+    top: 24px;
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    pointer-events: none;
+}
+
+.window {
+    position: absolute;
+    min-width: 400px;
+    min-height: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 1px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: auto;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.window.minimizing {
+    transform: scale(0.1);
+    opacity: 0;
+}
+
+.window-titlebar {
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(236, 236, 236, 0.95), rgba(216, 216, 216, 0.95));
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    cursor: move;
+    position: relative;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.window-control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: rgba(0, 0, 0, 0.6);
+    transition: all 0.15s;
+}
+
+.window-control:hover {
+    filter: brightness(0.9);
+}
+
+.window-control.close {
+    background: #ff5f57;
+}
+
+.window-control.minimize {
+    background: #ffbd2e;
+}
+
+.window-control.maximize {
+    background: #28ca41;
+}
+
+.window-control:hover::after {
+    opacity: 1;
+}
+
+.window-control.close::after {
+    content: '×';
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.window-control.minimize::after {
+    content: '−';
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.window-control.maximize::after {
+    content: '+';
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.window-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 500;
+    color: #1d1d1f;
+    pointer-events: none;
+}
+
+.window-content {
+    flex: 1;
+    overflow: auto;
+    background: white;
+}
+
+.window-toolbar {
+    height: 48px;
+    background: rgba(246, 246, 246, 0.95);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+}
+
+/* Dock */
+.dock-container {
+    position: fixed;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.dock {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    pointer-events: auto;
+}
+
+.dock-item {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dock-item:hover {
+    transform: translateY(-10px) scale(1.2);
+}
+
+.dock-item:hover .dock-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-60px);
+}
+
+.dock-icon {
+    width: 52px;
+    height: 52px;
+    position: relative;
+}
+
+.dock-icon svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.dock-label {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50px);
+    background: rgba(60, 60, 60, 0.9);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+.dock-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0 4px;
+}
+
+.dock-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+}
+
+/* Context Menu */
+.context-menu {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.3);
+    padding: 4px 0;
+    min-width: 200px;
+    z-index: 10001;
+}
+
+.context-menu-item {
+    padding: 6px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #1d1d1f;
+    transition: background 0.15s;
+}
+
+.context-menu-item:hover {
+    background: #0066ff;
+    color: white;
+}
+
+.context-menu-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 4px 0;
+}
+
+/* Finder Styles */
+.finder-sidebar {
+    width: 180px;
+    background: rgba(246, 246, 246, 0.95);
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 12px 0;
+    overflow-y: auto;
+}
+
+.finder-sidebar-section {
+    margin-bottom: 16px;
+}
+
+.finder-sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #86868b;
+    padding: 0 12px 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.finder-sidebar-item {
+    padding: 4px 12px;
+    font-size: 13px;
+    color: #1d1d1f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.finder-sidebar-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.finder-sidebar-item.active {
+    background: #0066ff;
+    color: white;
+}
+
+.finder-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.finder-files {
+    flex: 1;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 16px;
+    align-content: start;
+    overflow-y: auto;
+}
+
+.finder-file {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.finder-file:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.finder-file.selected {
+    background: #0066ff;
+    color: white;
+}
+
+.finder-file-icon {
+    font-size: 48px;
+    margin-bottom: 4px;
+}
+
+.finder-file-name {
+    font-size: 12px;
+    text-align: center;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Safari Styles */
+.safari-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.safari-nav-button {
+    width: 32px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.safari-nav-button:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.safari-address-bar {
+    flex: 1;
+    height: 28px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+}
+
+.safari-address-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.safari-content {
+    flex: 1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #86868b;
+}
+
+/* Terminal Styles */
+.terminal-content {
+    background: #1e1e1e;
+    color: #4af626;
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    padding: 16px;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+.terminal-line {
+    margin-bottom: 4px;
+}
+
+.terminal-prompt {
+    color: #4af626;
+}
+
+.terminal-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #4af626;
+    font-family: inherit;
+    font-size: inherit;
+    width: calc(100% - 100px);
+}
+
+/* Settings Styles */
+.settings-container {
+    display: flex;
+    height: 100%;
+}
+
+.settings-sidebar {
+    width: 200px;
+    background: rgba(246, 246, 246, 0.95);
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 16px 0;
+    overflow-y: auto;
+}
+
+.settings-item {
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #1d1d1f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.settings-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.settings-item.active {
+    background: #0066ff;
+    color: white;
+}
+
+.settings-content {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+}
+
+.settings-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #1d1d1f;
+}
+
+.settings-option {
+    margin-bottom: 24px;
+}
+
+.settings-option-label {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #1d1d1f;
+}
+
+.settings-option-control {
+    display: flex;
+    gap: 12px;
+}
+
+/* Animations */
+@keyframes bounce-in {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.window.opening {
+    animation: bounce-in 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
